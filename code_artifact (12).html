@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>이윤서 | 냉철한 분석과 따뜻한 리더십의 시너지</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Pretendard 웹폰트 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+    
+    <!-- FontAwesome 아이콘 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        // Tailwind 다크모드 'class' 기반 활성화 및 테마 컬러 설정
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        cobalt: {
+                            50: '#f0f4ff',
+                            100: '#e1e9ff',
+                            500: '#0043ff',
+                            600: '#0036cc',
+                            700: '#002999',
+                        },
+                    },
+                    fontFamily: {
+                        sans: ['Pretendard', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* 캐릭터 이미지 담는 입체적인 그라디언트 서클 컨테이너 (라이트모드 밝기 강제 적용) */
+        .char-card-container {
+            position: relative;
+            overflow: hidden;
+            border-radius: 2.5rem;
+            background: radial-gradient(circle, rgba(225,233,255,0.9) 0%, rgba(255,255,255,1) 90%) !important;
+            aspect-ratio: 1 / 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        /* 다크모드에서도 어두워지지 않고 밝은 배경을 그대로 유지하도록 설정 */
+        .dark .char-card-container {
+            background: radial-gradient(circle, rgba(225,233,255,0.9) 0%, rgba(255,255,255,1) 90%) !important;
+            box-shadow: 0 20px 40px rgba(0, 67, 255, 0.15);
+        }
+        
+        /* 이미지 맞춤형 스타일 및 흰색 배경 자연 블렌딩 (필터 및 효과 고정) */
+        .char-display-img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            mix-blend-mode: multiply !important; /* 항상 흰 배경 투명화 유지 */
+            filter: none !important; /* 다크모드용 필터 제거하여 본래의 맑은 색상 유지 */
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .char-card-container:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 30px 50px rgba(0, 67, 255, 0.12);
+        }
+
+        .dark .char-card-container:hover {
+            box-shadow: 0 30px 50px rgba(0, 67, 255, 0.3) !important;
+        }
+
+        .char-card-container:hover .char-display-img {
+            transform: scale(1.06);
+        }
+
+        /* 둥둥 뜨는 내추럴 애니메이션 효과 */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(0.5deg); }
+        }
+        .animate-float {
+            animation: float 5s ease-in-out infinite;
+        }
+
+        /* 이미지 로드 실패 시 적용될 폴백 스타일 클래스 */
+        .fallback-bg {
+            background: #e1e9ff !important;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #0043ff;
+            font-weight: 800;
+            font-size: 1.5rem;
+        }
+        .dark .fallback-bg {
+            background: #e1e9ff !important;
+            color: #0043ff;
+        }
+
+        /* 전체 부드러운 전환 효과 */
+        body, header, section, footer, div, p, h1, h2, h3, h4, a, button {
+            transition-property: background-color, border-color, text-color, fill, stroke;
+            transition-duration: 300ms;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    </style>
+    
+    <!-- 시스템 테마 자동 분석 및 우선 로딩 스크립트 (화면 깜빡임 방지) -->
+    <script>
+        if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+    </script>
+</head>
+<body class="bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 antialiased font-sans">
+
+    <!-- 헤더 (주간 모드 경계선 선명화: border-slate-200 적용) -->
+    <header class="fixed top-0 left-0 w-full bg-white/80 dark:bg-slate-950/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800/80 z-50">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="#" class="text-xl font-extrabold text-cobalt-500 dark:text-cobalt-400 tracking-tight flex items-center gap-2">
+                <span class="w-8 h-8 rounded-lg bg-cobalt-500 flex items-center justify-center text-white text-sm">Y</span>
+                YUNSEO.
+            </a>
+            <nav class="hidden md:flex items-center gap-8">
+                <a href="#about" class="font-semibold text-slate-600 dark:text-slate-300 hover:text-cobalt-500 dark:hover:text-cobalt-400 transition-colors">협업 역량</a>
+                <a href="#skills" class="font-semibold text-slate-600 dark:text-slate-300 hover:text-cobalt-500 dark:hover:text-cobalt-400 transition-colors">분석 강점</a>
+                <a href="#vision" class="font-semibold text-slate-600 dark:text-slate-300 hover:text-cobalt-500 dark:hover:text-cobalt-400 transition-colors">비전 & 제안</a>
+            </nav>
+            <div class="flex items-center gap-3">
+                <!-- 주야간 모드 토글 버튼 -->
+                <button id="theme-toggle" class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-900 hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center justify-center transition-all focus:outline-none" title="화면 모드 변경">
+                    <i id="theme-icon" class="fa-solid fa-moon text-lg"></i>
+                </button>
+                <a href="#vision" class="px-5 py-2.5 rounded-xl bg-cobalt-50 dark:bg-cobalt-950/50 text-cobalt-500 dark:text-cobalt-400 font-bold hover:bg-cobalt-500 hover:text-white dark:hover:bg-cobalt-500 dark:hover:text-white transition-all text-sm">
+                    팀 빌딩 제안하기
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 히어로 섹션 (주간 모드 카드 테두리 선명화) -->
+    <section class="min-h-screen flex items-center pt-24 pb-16 bg-gradient-to-br from-white via-white to-cobalt-50/30 dark:from-slate-950 dark:via-slate-950 dark:to-cobalt-950/20 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            
+            <!-- 텍스트 영역 -->
+            <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                <div class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-cobalt-50 dark:bg-cobalt-950/80 text-cobalt-500 dark:text-cobalt-400 font-bold text-xs uppercase tracking-wider">
+                    <span class="w-1.5 h-1.5 rounded-full bg-cobalt-500 dark:bg-cobalt-400 animate-ping"></span>
+                    #주도적인 #에너지넘치는 #트렌디한
+                </div>
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-black text-slate-900 dark:text-white leading-[1.25] tracking-tight">
+                    냉철한 분석과<br>
+                    따뜻한 리더십의 시너지,<br>
+                    <span class="text-cobalt-500 dark:text-cobalt-400 relative inline-block">
+                        이윤서
+                        <span class="absolute bottom-2 left-0 w-full h-3 bg-cobalt-100 dark:bg-cobalt-950 -z-10 rounded"></span>
+                    </span>의 포트폴리오입니다.
+                </h1>
+                <p class="text-lg md:text-xl text-slate-500 dark:text-slate-400 font-medium leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                    데이터로 프로젝트의 조준점을 정밀하게 가다듬고,<br class="hidden md:inline">
+                    탁월한 감각의 소통으로 팀의 유대와 역량을 최고조로 이끄는 최고의 협업 메이트입니다.
+                </p>
+                <div class="pt-4 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                    <a href="#vision" class="w-full sm:w-auto px-8 py-4 bg-cobalt-500 hover:bg-cobalt-600 text-white font-extrabold rounded-2xl shadow-xl shadow-cobalt-500/20 dark:shadow-cobalt-500/5 hover:-translate-y-0.5 active:translate-y-0 transition-all text-center">
+                        팀 빌딩 바로 제안하기
+                    </a>
+                    <a href="#about" class="w-full sm:w-auto px-8 py-4 bg-slate-50 dark:bg-slate-900 text-slate-600 dark:text-slate-300 font-bold rounded-2xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors text-center border border-slate-200 dark:border-slate-800">
+                        활동 연대기 읽어보기
+                    </a>
+                </div>
+            </div>
+
+            <!-- 캐릭터 영역 (경계선 선명화 border-slate-200) -->
+            <div class="lg:col-span-5 flex justify-center items-center">
+                <div class="char-card-container w-72 h-72 md:w-[380px] md:h-[380px] shadow-2xl shadow-cobalt-500/10 dark:shadow-black/30 animate-float border border-slate-200 dark:border-slate-800">
+                    <img src="image2.jpeg" alt="이윤서 분석가 캐릭터" class="char-display-img" onerror="handleImageError(this, 'YUNSEO THINKING')">
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 협업 역량 (주간 모드 섹션 구분 및 리스트 카드 테두리 선명화) -->
+    <section id="about" class="py-24 bg-slate-50 dark:bg-slate-900/60 relative overflow-hidden border-y border-slate-200 dark:border-slate-800/50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- 캐릭터 영역 (경계선 선명화 border-slate-200) -->
+                <div class="lg:col-span-5 order-2 lg:order-1 flex justify-center items-center">
+                    <div class="char-card-container w-72 h-72 md:w-[350px] md:h-[350px] shadow-xl shadow-slate-200/50 dark:shadow-black/30 border border-slate-200 dark:border-slate-800">
+                        <img src="image1.jpeg" alt="이윤서 소통 캐릭터" class="char-display-img" onerror="handleImageError(this, 'YUNSEO LISTEN')">
+                    </div>
+                </div>
+
+                <!-- 텍스트 스토리 영역 -->
+                <div class="lg:col-span-7 order-1 lg:order-2 space-y-8">
+                    <div class="space-y-4">
+                        <span class="text-sm font-extrabold text-cobalt-500 dark:text-cobalt-400 uppercase tracking-widest block">01 . COLLABORATION</span>
+                        <h2 class="text-3xl md:text-4xl font-black text-slate-900 dark:text-white tracking-tight">
+                            사람의 마음을 경청하고,<br>
+                            팀의 목표를 부드럽게 실현시킵니다.
+                        </h2>
+                        <p class="text-slate-500 dark:text-slate-400 font-medium leading-relaxed">
+                            다양한 생각과 이해관계가 수없이 얽히는 자치 기구에서 주도적인 협상 리더로 활약해왔습니다. 갈등을 조율하고 명쾌한 로드맵을 선사하는 역량은 프로젝트 진행 과정에서 최고의 완충재가 될 것입니다.
+                        </p>
+                    </div>
+
+                    <!-- 디테일 활동 리스트 (주간 모드 테두리 border-slate-100 -> border-slate-200 변경 및 shadow강화) -->
+                    <div class="space-y-4">
+                        <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 flex gap-4 items-start shadow-md dark:shadow-black/20 hover:shadow-lg transition-all">
+                            <div class="w-10 h-10 rounded-xl bg-cobalt-50 dark:bg-cobalt-950/60 flex items-center justify-center text-cobalt-500 dark:text-cobalt-400 flex-shrink-0">
+                                <i class="fa-solid fa-ranking-star"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-extrabold text-slate-800 dark:text-slate-200 text-base md:text-lg mb-1">3학년 총학생회 정책국장</h4>
+                                <p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed">복잡하게 얽힌 중대형 정책들을 조율하고, 성공적인 기획 집행 성과를 거두어 유연한 대외 협상 스킬과 책임감 있는 관리자 마인드를 공인받았습니다.</p>
+                            </div>
+                        </div>
+                        <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 flex gap-4 items-start shadow-md dark:shadow-black/20 hover:shadow-lg transition-all">
+                            <div class="w-10 h-10 rounded-xl bg-cobalt-50 dark:bg-cobalt-950/60 flex items-center justify-center text-cobalt-500 dark:text-cobalt-400 flex-shrink-0">
+                                <i class="fa-solid fa-users"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-extrabold text-slate-800 dark:text-slate-200 text-base md:text-lg mb-1">2학년 학과 부회장</h4>
+                                <p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed">학우들과 교수진 사이의 밀도 있는 징검다리가 되었습니다. 소소한 마찰을 조기에 포착하고 기분 좋게 타협점을 제안하는 섬세한 가교 역할을 했습니다.</p>
+                            </div>
+                        </div>
+                        <div class="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 flex gap-4 items-start shadow-md dark:shadow-black/20 hover:shadow-lg transition-all">
+                            <div class="w-10 h-10 rounded-xl bg-cobalt-50 dark:bg-cobalt-950/60 flex items-center justify-center text-cobalt-500 dark:text-cobalt-400 flex-shrink-0">
+                                <i class="fa-solid fa-chalkboard-user"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-extrabold text-slate-800 dark:text-slate-200 text-base md:text-lg mb-1">배움을 가치 있게 나누는 튜터링 활동</h4>
+                                <p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed">쉽고 편안한 언어로 어려운 전문 전공 학과 지식을 튜티에게 주입하는 리더십을 발휘했습니다. 우리 팀이 새로운 기술 스택을 빠르게 적용해야 할 때 큰 디딤돌이 될 수 있습니다.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 분석 강점 (주간 모드 그리드 카드 테두리 선명화: border-slate-200 적용) -->
+    <section id="skills" class="py-24 bg-white dark:bg-slate-950">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- 텍스트 스토리 영역 -->
+                <div class="lg:col-span-7 space-y-8">
+                    <div class="space-y-4">
+                        <span class="text-sm font-extrabold text-cobalt-500 dark:text-cobalt-400 uppercase tracking-widest block">02 . DATA SCIENCE</span>
+                        <h2 class="text-3xl md:text-4xl font-black text-slate-900 dark:text-white tracking-tight">
+                            명확한 통계 데이터 설계로<br>
+                            결과물의 기술적 근거를 흔들림 없이 수립합니다.
+                        </h2>
+                        <p class="text-slate-500 dark:text-slate-400 font-medium leading-relaxed">
+                            추측이나 감정에 편향되지 않는 분석가로서, 응용통계 실전 지식을 통해 프로젝트 아이디어의 신뢰성을 실증합니다. 설계부터 실제 타깃 공략까지의 과정을 탄탄한 논리력으로 완수해냅니다.
+                        </p>
+                    </div>
+
+                    <!-- 강점 그리드 (2x2) (주간 모드 테두리 border-slate-100 -> border-slate-200 변경 및 hover 그림자 강화) -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div class="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-cobalt-500/30 dark:hover:border-cobalt-500/50 hover:shadow-xl hover:shadow-cobalt-500/5 dark:hover:shadow-black/20 transition-all bg-white dark:bg-slate-900 group">
+                            <div class="w-12 h-12 rounded-2xl bg-slate-50 dark:bg-slate-800 flex items-center justify-center text-slate-400 dark:text-slate-500 group-hover:bg-cobalt-50 dark:group-hover:bg-cobalt-950/60 group-hover:text-cobalt-500 dark:group-hover:text-cobalt-400 transition-colors mb-4">
+                                <i class="fa-solid fa-chart-line text-lg"></i>
+                            </div>
+                            <h3 class="font-extrabold text-slate-900 dark:text-slate-100 text-lg mb-2">실전 분석 마인드셋</h3>
+                            <p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed">비즈니스 도메인의 본질적인 뼈대를 포착하고, 핵심 지표를 객관적으로 산출해 합리적 솔루션을 찾습니다.</p>
+                        </div>
+                        <div class="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-cobalt-500/30 dark:hover:border-cobalt-500/50 hover:shadow-xl hover:shadow-cobalt-500/5 dark:hover:shadow-black/20 transition-all bg-white dark:bg-slate-900 group">
+                            <div class="w-12 h-12 rounded-2xl bg-slate-50 dark:bg-slate-800 flex items-center justify-center text-slate-400 dark:text-slate-500 group-hover:bg-cobalt-50 dark:group-hover:bg-cobalt-950/60 group-hover:text-cobalt-500 dark:group-hover:text-cobalt-400 transition-colors mb-4">
+                                <i class="fa-solid fa-award text-lg"></i>
+                            </div>
+                            <h3 class="font-extrabold text-slate-900 dark:text-slate-100 text-lg mb-2">검증된 공모전 역량</h3>
+                            <p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed">2025년 응용통계 데이터분석공모전에서 'AI 소비자 추천 서비스의 구매 전환에 대한 영향'을 깊이 있게 분석하여 입상(장려상)을 수상했으며, 데이터 핸들링부터 최종 가설 도출까지 실전 역량을 완벽히 증명했습니다.</p>
+                        </div>
+                        <div class="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-cobalt-500/30 dark:hover:border-cobalt-500/50 hover:shadow-xl hover:shadow-cobalt-500/5 dark:hover:shadow-black/20 transition-all bg-white dark:bg-slate-900 group">
+                            <div class="w-12 h-12 rounded-2xl bg-slate-50 dark:bg-slate-800 flex items-center justify-center text-slate-400 dark:text-slate-500 group-hover:bg-cobalt-50 dark:group-hover:bg-cobalt-950/60 group-hover:text-cobalt-500 dark:group-hover:text-cobalt-400 transition-colors mb-4">
+                                <i class="fa-solid fa-list-check text-lg"></i>
+                            </div>
+                            <h3 class="font-extrabold text-slate-900 dark:text-slate-100 text-lg mb-2">체계적인 추진 관리</h3>
+                            <p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed">다년 간의 팀 기동 관리 경험을 적용해 타임라인을 통제하고 기한 내 완성도 높은 마일스톤을 보장합니다.</p>
+                        </div>
+                        <div class="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-cobalt-500/30 dark:hover:border-cobalt-500/50 hover:shadow-xl hover:shadow-cobalt-500/5 dark:hover:shadow-black/20 transition-all bg-white dark:bg-slate-900 group">
+                            <div class="w-12 h-12 rounded-2xl bg-slate-50 dark:bg-slate-800 flex items-center justify-center text-slate-400 dark:text-slate-500 group-hover:bg-cobalt-50 dark:group-hover:bg-cobalt-950/60 group-hover:text-cobalt-500 dark:group-hover:text-cobalt-400 transition-colors mb-4">
+                                <i class="fa-solid fa-scale-balanced text-lg"></i>
+                            </div>
+                            <h3 class="font-extrabold text-slate-900 dark:text-slate-100 text-lg mb-2">하이브리드 멀티러너</h3>
+                            <p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed">집중 분석 시기에는 극도의 냉정함을, 유기적 협조 시기에는 따뜻한 친밀함을 지닌 웰메이드 멀티플레이어입니다.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 캐릭터 영역 (경계선 선명화 border-slate-200) -->
+                <div class="lg:col-span-5 flex justify-center items-center">
+                    <div class="char-card-container w-72 h-72 md:w-[350px] md:h-[350px] shadow-xl shadow-slate-200/50 dark:shadow-black/30 border border-slate-200 dark:border-slate-800">
+                        <img src="image0 (2).jpeg" alt="이윤서 데이터 분석 캐릭터" class="char-display-img" onerror="handleImageError(this, 'YUNSEO LAPTOP')">
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 비전 & 제안 섹션 (주간 모드 테두리 선명화) -->
+    <section id="vision" class="py-24 bg-gradient-to-br from-slate-50 via-white to-cobalt-100/50 dark:from-slate-950 dark:via-slate-900 dark:to-cobalt-950 text-slate-900 dark:text-white relative overflow-hidden">
+        <div class="absolute inset-0 bg-[linear-gradient(to_right,#e2e8f0_1px,transparent_1px),linear-gradient(to_bottom,#e2e8f0_1px,transparent_1px)] dark:bg-[linear-gradient(to_right,#1e293b_1px,transparent_1px),linear-gradient(to_bottom,#1e293b_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] opacity-30 dark:opacity-40"></div>
+        
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- 텍스트 영역 -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-slate-200/50 dark:bg-white/10 text-slate-800 dark:text-cobalt-100 font-bold text-xs uppercase tracking-wider">
+                        LET'S MAKE SYNERGY WITH SSAFY!
+                    </div>
+                    <h2 class="text-3xl md:text-4xl lg:text-5xl font-black leading-tight tracking-tight">
+                        최고의 동료들과<br>
+                        후회 없는 찬란한 몰입을 하고 싶습니다.
+                    </h2>
+                    <p class="text-slate-500 dark:text-slate-300 text-base md:text-lg font-medium leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                        데이터로 세상의 막막한 핵심 페인포인트를 찾아내 검증하고,<br class="hidden md:inline">
+                        서로가 지지자가 되어주는 견고한 전우애로 놀라운 임팩트를 실현해 낼 준비가 끝났습니다.
+                    </p>
+                    <div class="pt-4 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <button onclick="copyToClipboard('yun030118@gmail.com')" class="w-full sm:w-auto px-8 py-4 bg-cobalt-500 hover:bg-cobalt-600 text-white font-extrabold rounded-2xl shadow-lg shadow-cobalt-500/20 hover:-translate-y-0.5 active:translate-y-0 transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-envelope"></i>
+                            이메일 주소 복사하기
+                        </button>
+                        <a href="https://github.com" target="_blank" class="w-full sm:w-auto px-8 py-4 bg-slate-100 dark:bg-white/10 hover:bg-slate-200 dark:hover:bg-white/20 text-slate-800 dark:text-white font-bold rounded-2xl transition-colors flex items-center justify-center gap-2 border border-slate-200 dark:border-white/10">
+                            <i class="fa-brands fa-github text-lg"></i>
+                            GitHub 저장소 방문
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 캐릭터 영역 (경계선 선명화 border-slate-300 및 dark:border-slate-800) -->
+                <div class="lg:col-span-5 flex justify-center items-center">
+                    <div class="char-card-container w-72 h-72 md:w-[350px] md:h-[350px] shadow-2xl shadow-slate-200/50 dark:shadow-black/40 border border-slate-300 dark:border-slate-800">
+                        <img src="image3.jpeg" alt="이윤서 비전 캐릭터" class="char-display-img" onerror="handleImageError(this, 'YUNSEO FIGHTING')">
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 푸터 (주간 모드 상단 경계선 선명화 border-slate-200) -->
+    <footer class="bg-slate-50 dark:bg-slate-950 text-slate-500 dark:text-slate-400 py-12 border-t border-slate-200 dark:border-slate-900">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6 text-sm">
+            <div>
+                <p class="font-bold text-slate-600 dark:text-slate-300">Lee Yunseo Portfolio.</p>
+                <p class="mt-1">© 2026 이윤서. All rights reserved.</p>
+            </div>
+            <div class="flex gap-6">
+                <a href="#about" class="hover:text-cobalt-500 dark:hover:text-white transition-colors">협업역량</a>
+                <a href="#skills" class="hover:text-cobalt-500 dark:hover:text-white transition-colors">분석강점</a>
+                <a href="#vision" class="hover:text-cobalt-500 dark:hover:text-white transition-colors">비전</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 클립보드 피드백 토스트 팝업 (주간 모드 경계선 선명화 border-slate-200) -->
+    <div id="toast" class="fixed bottom-6 right-6 px-6 py-3.5 bg-white dark:bg-slate-900 text-slate-900 dark:text-white rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 transform translate-y-20 opacity-0 transition-all duration-300 z-50 flex items-center gap-2.5">
+        <span class="w-5 h-5 rounded-full bg-green-500/20 text-green-600 dark:text-green-400 flex items-center justify-center text-xs">
+            <i class="fa-solid fa-check"></i>
+        </span>
+        <span class="text-sm font-bold">이메일 주소가 복사되었습니다!</span>
+    </div>
+
+    <!-- 스크립트 로직 -->
+    <script>
+        // 이미지 로딩 실패 시 플레이스홀더 대체 함수
+        function handleImageError(imgElement, placeholderText) {
+            console.warn(`이미지 로드에 실패하여 세련된 플레이스홀더로 대체합니다: ${imgElement.src}`);
+            const parent = imgElement.parentElement;
+            if (parent) {
+                parent.classList.add('fallback-bg');
+                parent.innerHTML = `<span>${placeholderText}</span>`;
+            }
+        }
+
+        // 클립보드 복사 함수 (최신 navigator.clipboard 대응)
+        function copyToClipboard(text) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(showToast).catch(err => {
+                    console.error('복사 실패:', err);
+                    fallbackCopy(text);
+                });
+            } else {
+                fallbackCopy(text);
+            }
+        }
+
+        // 구형 브라우저 대응용 복사 폴백 (iFrame 제약 방어 목적)
+        function fallbackCopy(text) {
+            const tempInput = document.createElement('input');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast();
+        }
+
+        // 토스트 연출
+        function showToast() {
+            const toast = document.getElementById('toast');
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2500);
+        }
+
+        // 주야간(다크/라이트) 모드 토글 제어 스크립트
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const themeIcon = document.getElementById('theme-icon');
+        const htmlElement = document.documentElement;
+
+        // 아이콘 업데이트 헬퍼 함수
+        function updateThemeIcon() {
+            if (htmlElement.classList.contains('dark')) {
+                themeIcon.className = 'fa-solid fa-sun text-lg text-amber-400';
+            } else {
+                themeIcon.className = 'fa-solid fa-moon text-lg text-slate-600';
+            }
+        }
+
+        // 초기 실행시 아이콘 매칭
+        updateThemeIcon();
+
+        // 버튼 클릭시 동작
+        themeToggleBtn.addEventListener('click', () => {
+            if (htmlElement.classList.contains('dark')) {
+                htmlElement.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+            } else {
+                htmlElement.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+            }
+            updateThemeIcon();
+        });
+    </script>
+</body>
+</html>
